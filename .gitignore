@@ -1,0 +1,28 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Private credentials
+secrets/
+credentials/
+*.pem
+*.key
+
+# Editor files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+
+# Supabase temporary files
+supabase/.temp/
