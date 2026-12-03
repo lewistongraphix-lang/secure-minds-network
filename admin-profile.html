@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Manage Profile | SMN Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-protected="true">
+
+    <p id="authLoading" class="admin-content">
+        Verifying administrator access...
+    </p>
+
+    <div id="adminApp" hidden>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <h2>SMN<span>.</span> ADMIN</h2>
+                <p>Management Portal</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin-dashboard.html">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="admin-profile.html" class="active">
+                    <i class="fa-solid fa-user-pen"></i>
+                    Manage Profile
+                </a>
+
+                <a href="index.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-solid fa-globe"></i>
+                    View Website
+                </a>
+
+                <button class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div class="header-left">
+
+                    <button class="menu-btn"
+                            id="adminMenu"
+                            aria-label="Toggle navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <h2>Manage Profile</h2>
+
+                </div>
+
+                <div class="admin-user">
+
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span class="admin-name">
+                        Administrator
+                    </span>
+
+                </div>
+
+            </header>
+
+            <div class="admin-content">
+
+                <section class="welcome-banner">
+
+                    <h1>Profile Management</h1>
+
+                    <p>
+                        Update your public biography,
+                        professional information and social links.
+                    </p>
+
+                </section>
+
+                <section class="admin-panel profile-form">
+
+                    <h2>Personal Information</h2>
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="full_name">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="full_name"
+                                       maxlength="150"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="professional_title">
+                                    Professional Title
+                                </label>
+
+                                <input type="text"
+                                       id="professional_title"
+                                       maxlength="200">
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="institution">
+                                    Institution
+                                </label>
+
+                                <input type="text"
+                                       id="institution"
+                                       maxlength="200">
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="location">
+                                    General Location
+                                </label>
+
+                                <input type="text"
+                                       id="location"
+                                       maxlength="150">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="biography">
+                                Biography
+                            </label>
+
+                            <textarea id="biography"
+                                      maxlength="5000"></textarea>
+
+                        </div>
+
+                        <h2>Website Images</h2>
+
+                        <div class="form-group">
+
+                            <label for="profile_image">
+                                Profile Image URL or Path
+                            </label>
+
+                            <input type="text"
+                                   id="profile_image"
+                                   placeholder="assets/images/profile-photo.jpeg">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="background_image">
+                                Homepage Background URL or Path
+                            </label>
+
+                            <input type="text"
+                                   id="background_image"
+                                   placeholder="assets/images/hero-bg.jpg">
+
+                        </div>
+
+                        <h2>Social Media</h2>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="linkedin_url">
+                                    LinkedIn URL
+                                </label>
+
+                                <input type="url"
+                                       id="linkedin_url"
+                                       placeholder="https://www.linkedin.com/">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="instagram_url">
+                                    Instagram URL
+                                </label>
+
+                                <input type="url"
+                                       id="instagram_url"
+                                       placeholder="https://www.instagram.com/">
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="primary-btn"
+                                id="saveProfile"
+                                disabled>
+
+                            Save Changes
+
+                        </button>
+
+                        <p id="profileMessage"
+                           role="status"
+                           aria-live="polite"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

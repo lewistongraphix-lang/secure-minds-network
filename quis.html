@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Quiz | OYN</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">OYN<span>.</span></a>
+
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="vision.html">My Vision</a>
+                <a href="advocacy.html">Advocacy</a>
+                <a href="smn.html">SMN</a>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html" class="nav-button">Let's Connect</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-controls="navbar"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <a href="resources.html">Resources</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Quiz</span>
+            </div>
+
+            <span class="section-label">INTERACTIVE LEARNING</span>
+
+            <h1>Cybersecurity <span>Quiz.</span></h1>
+
+            <p>
+                Test your cybersecurity knowledge and learn
+                how to protect yourself in the digital world.
+            </p>
+
+        </section>
+
+        <section class="quiz-section section">
+
+            <div class="quiz-container">
+
+                <!-- START SCREEN -->
+
+                <div id="quizStart" class="quiz-screen">
+
+                    <div class="quiz-symbol">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h2>Ready to Test Your Knowledge?</h2>
+
+                    <p>
+                        Answer 10 questions about cybersecurity,
+                        online fraud and digital safety.
+                    </p>
+
+                    <div class="quiz-info">
+
+                        <div>
+                            <i class="fa-solid fa-list-check"></i>
+                            <strong>10 Questions</strong>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-clock"></i>
+                            <strong>No Time Limit</strong>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <strong>Beginner Friendly</strong>
+                        </div>
+
+                    </div>
+
+                    <button id="startQuiz" class="btn btn-primary">
+                        Start Quiz
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- QUESTION SCREEN -->
+
+                <div id="quizGame" class="quiz-screen" hidden>
+
+                    <div class="quiz-top">
+
+                        <span id="questionCounter">
+                            Question 1 of 10
+                        </span>
+
+                        <span id="quizScore">Score: 0</span>
+
+                    </div>
+
+                    <div class="quiz-progress-track">
+                        <div id="quizProgress"></div>
+                    </div>
+
+                    <h2 id="quizQuestion"></h2>
+
+                    <div id="quizAnswers" class="quiz-answers"></div>
+
+                    <div id="quizFeedback"
+                        class="quiz-feedback"
+                        aria-live="polite"
+                        hidden>
+                    </div>
+
+                    <button id="nextQuestion"
+                        class="btn btn-primary"
+                        disabled>
+
+                        Next Question
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- RESULTS SCREEN -->
+
+                <div id="quizResult" class="quiz-screen" hidden>
+
+                    <div class="quiz-symbol">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <span class="section-label">QUIZ COMPLETED</span>
+
+                    <h2 id="resultTitle">Well Done!</h2>
+
+                    <div id="finalScore" class="final-score">0%</div>
+
+                    <p id="resultMessage"></p>
+
+                    <div class="quiz-result-buttons">
+
+                        <button id="restartQuiz" class="btn btn-primary">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Try Again
+                        </button>
+
+                        <a href="resources.html" class="btn btn-outline">
+                            Continue Learning
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">OYN<span>.</span></a>
+                <p>Building a safer digital future through education.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="advocacy.html">Advocacy</a>
+                <a href="resources.html">Resources</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Get Involved</h3>
+                <a href="smn.html">Secure Minds Network</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="year">2026</span>
+                Owusu Yaw Nyantakyi. All rights reserved.
+            </p>
+
+            <button id="shareButton" class="share-button">
+                <i class="fa-solid fa-share-nodes"></i>
+                Share Website
+            </button>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top"
+        aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="public-data.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

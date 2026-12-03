@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact | Owusu Yaw Nyantakyi</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+</head>
+<body data-page="contact">
+<header class="header">
+<div class="nav-container">
+<a class="logo" href="index.html">OYN<span>.</span></a>
+<nav class="navbar" id="navbar">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="vision.html">My Vision</a>
+<a href="advocacy.html">Advocacy</a>
+<a href="smn.html">SMN</a>
+<a href="resources.html">Resources</a>
+<a class="nav-button active" href="contact.html">
+                    Let's Connect
+                </a>
+</nav>
+<button aria-controls="navbar" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="menuToggle">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+</header>
+<main>
+<section class="page-hero" data-content="hero">
+<div class="breadcrumb">
+<a href="index.html">Home</a>
+<i class="fa-solid fa-chevron-right"></i>
+<span>Contact</span>
+</div>
+<span class="section-label">LET'S START A CONVERSATION</span>
+<h1 data-content-title="">Let's <span>Connect.</span></h1>
+<p data-content-body="">
+                Interested in cybersecurity education,
+                school outreach or collaboration?
+                I would love to hear from you.
+            </p>
+</section>
+<!-- CONTACT SECTION -->
+<section class="contact-section section">
+<div class="contact-information" data-content="contact-introduction">
+<span class="section-label">GET IN TOUCH</span>
+<h2 data-content-title="">Building Connections. <span>Creating Impact.</span></h2>
+<p data-content-body="">
+                    Whether you represent a school, an organization
+                    or simply share an interest in cybersecurity,
+                    you are welcome to get in touch.
+                </p>
+<div class="contact-info-card">
+<i class="fa-solid fa-location-dot"></i>
+<div>
+<h3>Location</h3>
+<p data-profile="location">Ghana</p>
+</div>
+</div>
+<div class="contact-info-card">
+<i class="fa-solid fa-graduation-cap"></i>
+<div>
+<h3>Institution</h3>
+<p data-profile="institution">Ghana Communication Technology University</p>
+</div>
+</div>
+<div class="contact-info-card">
+<i class="fa-solid fa-shield-halved"></i>
+<div>
+<h3>Initiative</h3>
+<p>Secure Minds Network</p>
+</div>
+</div>
+<div class="contact-info-card">
+<i class="fa-solid fa-envelope"></i>
+<div>
+<h3>Enquiries</h3>
+<p>Use the contact form to send a message.</p>
+</div>
+</div>
+<div class="contact-notice">
+<i class="fa-solid fa-circle-info"></i>
+<p>
+                        This website is not an emergency
+                        or official cybercrime reporting service.
+                    </p>
+</div>
+</div>
+<!-- CONTACT FORM -->
+<div class="contact-form-container">
+<h2>Send a Message</h2>
+<p>Complete the form below to submit your enquiry.</p>
+<form action="https://formspree.io/f/myewrqoq" id="contactForm" method="POST">
+<div class="form-grid">
+<div class="form-group">
+<label for="fullName">Full Name *</label>
+<input autocomplete="name" id="fullName" maxlength="100" name="name" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Email Address *</label>
+<input autocomplete="email" id="email" maxlength="254" name="email" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="phone">Phone Number</label>
+<input autocomplete="tel" id="phone" maxlength="25" name="phone" placeholder="Optional" type="tel"/>
+</div>
+<div class="form-group">
+<label for="organization">Organization / School</label>
+<input id="organization" maxlength="150" name="organization" placeholder="Optional" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="enquiryType">Enquiry Type *</label>
+<select id="enquiryType" name="enquiry_type" required="">
+<option value="">Select enquiry type</option>
+<option value="general">General Enquiry</option>
+<option value="school">School Awareness Session</option>
+<option value="partnership">Partnership</option>
+<option value="volunteer">Volunteering</option>
+<option value="sponsorship">Sponsorship</option>
+</select>
+</div>
+<div class="form-group">
+<label for="subject">Subject *</label>
+<input id="subject" maxlength="150" name="subject" placeholder="What is your enquiry about?" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="message">Your Message *</label>
+<textarea id="message" maxlength="3000" name="message" placeholder="Write your message here..." required="" rows="6"></textarea>
+<small id="messageCount">0 / 3000</small>
+</div>
+<!-- SPAM PROTECTION -->
+<div aria-hidden="true" class="form-honeypot">
+<input autocomplete="off" name="_gotcha" tabindex="-1" type="text"/>
+</div>
+<!-- PRIVACY CONSENT -->
+<label class="consent-label">
+<input name="consent" required="" type="checkbox" value="agreed"/>
+<span>
+                            I agree that the information provided
+                            may be used to respond to my enquiry
+                            and processed through Formspree.
+                        </span>
+</label>
+<p class="form-privacy-note">
+                        Do not include passwords, PINs, identity documents
+                        or confidential cybersecurity incident evidence.
+                    </p>
+<button class="btn btn-primary contact-submit" id="submitContact" type="submit">
+<i class="fa-solid fa-paper-plane"></i>
+                        Send Message
+
+                    </button>
+<div aria-live="polite" class="form-status" hidden="" id="formStatus" role="status">
+</div>
+</form>
+</div>
+</section>
+<!-- CONTACT OPTIONS -->
+<section class="objectives section">
+<div class="section-heading" data-content="collaboration">
+<span class="section-label">EXPLORE OPPORTUNITIES</span>
+<h2 data-content-title="">How Can We <span>Collaborate?</span></h2>
+</div>
+<div class="advocacy-grid">
+<article class="advocacy-card" data-content="collaboration-school-invitations">
+<i class="fa-solid fa-school"></i>
+<h3 data-content-title="">School Invitations</h3>
+<p data-content-body="">Discuss proposed cybersecurity awareness sessions.</p>
+<a class="btn btn-outline" href="contact.html?type=school">
+                        Make an Enquiry
+                    </a>
+</article>
+<article class="advocacy-card" data-content="collaboration-partnerships">
+<i class="fa-solid fa-handshake"></i>
+<h3 data-content-title="">Partnerships</h3>
+<p data-content-body="">Explore educational and organizational collaboration.</p>
+<a class="btn btn-outline" href="contact.html?type=partnership">
+                        Discuss Partnership
+                    </a>
+</article>
+<article class="advocacy-card" data-content="collaboration-volunteering">
+<i class="fa-solid fa-users"></i>
+<h3 data-content-title="">Volunteering</h3>
+<p data-content-body="">Express interest in supporting the initiative.</p>
+<a class="btn btn-outline" href="contact.html?type=volunteer">
+                        Express Interest
+                    </a>
+</article>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<a class="logo" href="index.html">OYN<span>.</span></a>
+<p>Building a safer digital future through education.</p>
+</div>
+<div class="footer-links">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="vision.html">My Vision</a>
+<a href="smn.html">Secure Minds Network</a>
+</div>
+<div class="footer-links">
+<h3>Explore</h3>
+<a href="resources.html">Resources</a>
+<a href="quiz.html">Cybersecurity Quiz</a>
+<a href="events.html">Events</a>
+<a href="get-involved.html">Get Involved</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © <span id="year">2026</span>
+                Owusu Yaw Nyantakyi. All rights reserved.
+            </p>
+<button class="share-button" id="shareButton">
+<i class="fa-solid fa-share-nodes"></i>
+                Share Website
+            </button>
+</div>
+</footer>
+<button aria-label="Back to top" class="back-to-top" id="backToTop">
+<i class="fa-solid fa-arrow-up"></i>
+</button>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="public-data.js"></script>
+</body>
+</html>

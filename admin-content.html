@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Manage Content | SMN Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body data-protected="true">
+
+    <p id="authLoading" class="admin-content">
+        Verifying administrator access...
+    </p>
+
+    <div id="adminApp" hidden>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <h2>SMN<span>.</span> ADMIN</h2>
+                <p>Management Portal</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin-dashboard.html">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="admin-profile.html">
+                    <i class="fa-solid fa-user-pen"></i>
+                    Manage Profile
+                </a>
+
+                <a href="admin-content.html" class="active">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Website Content
+                </a>
+
+                <a href="index.html" target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-globe"></i>
+                    View Website
+                </a>
+
+                <button class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div class="header-left">
+
+                    <button class="menu-btn"
+                            id="adminMenu"
+                            aria-label="Toggle navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <h2>Website Content</h2>
+
+                </div>
+
+                <div class="admin-user">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span class="admin-name">Administrator</span>
+                </div>
+
+            </header>
+
+            <div class="admin-content">
+
+                <section class="welcome-banner">
+                    <h1>Content Management</h1>
+                    <p>
+                        Create, edit and publish information
+                        across your website.
+                    </p>
+                </section>
+
+                <section class="admin-panel">
+
+                    <h2>Content Editor</h2>
+
+                    <form id="contentForm">
+
+                        <input type="hidden" id="contentId">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="contentPage">
+                                    Website Page
+                                </label>
+
+                                <select id="contentPage" required>
+                                    <option value="home">Home</option>
+                                    <option value="about">About</option>
+                                    <option value="vision">Vision</option>
+                                    <option value="advocacy">Advocacy</option>
+                                    <option value="smn">Secure Minds Network</option>
+                                    <option value="resources">Resources</option>
+                                    <option value="events">Events</option>
+                                    <option value="get-involved">Get Involved</option>
+                                    <option value="contact">Contact</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sectionKey">
+                                    Section Identifier
+                                </label>
+
+                                <input type="text"
+                                       id="sectionKey"
+                                       placeholder="e.g. mission"
+                                       pattern="[a-z0-9_-]+"
+                                       maxlength="80"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentTitle">Title</label>
+                            <input type="text"
+                                   id="contentTitle"
+                                   maxlength="200"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentBody">Content</label>
+                            <textarea id="contentBody"
+                                      rows="8"
+                                      maxlength="10000"
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentImage">
+                                Image URL (Optional)
+                            </label>
+                            <input type="url" id="contentImage">
+                        </div>
+
+                        <label class="publish-checkbox">
+                            <input type="checkbox" id="contentPublished">
+                            Mark as published
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-btn"
+                                    id="saveContent">
+                                Save Content
+                            </button>
+
+                            <button type="button"
+                                    class="secondary-btn"
+                                    id="clearContent">
+                                Clear Form
+                            </button>
+
+                        </div>
+
+                        <p id="contentMessage"
+                           role="status"
+                           aria-live="polite"></p>
+
+                    </form>
+
+                </section>
+
+                <section class="admin-panel">
+
+                    <h2>Saved Website Content</h2>
+
+                    <div class="form-group">
+                        <input type="search"
+                               id="contentSearch"
+                               aria-label="Search content"
+                               placeholder="Search website content...">
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Page</th>
+                                    <th>Section</th>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="contentTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+    <script src="admin-content.js"></script>
+
+</body>
+</html>
