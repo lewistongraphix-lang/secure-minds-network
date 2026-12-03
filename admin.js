@@ -5,38 +5,68 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+    const db = window.db;
+
     const loginForm = document.getElementById("loginForm");
 
     const protectedPage =
         document.body.dataset.protected === "true";
 
     // ========================================
-    // 1. PASSWORD VISIBILITY
+    // 1. DATABASE CONNECTION
+    // ========================================
+
+    if (!db) {
+
+        const message =
+            document.getElementById("loginMessage") ||
+            document.getElementById("authLoading");
+
+        if (message) {
+            message.textContent =
+                "Supabase configuration is missing.";
+        }
+
+        console.error("Supabase connection unavailable.");
+
+        return;
+    }
+
+    // ========================================
+    // 2. PASSWORD VISIBILITY
     // ========================================
 
     const togglePassword =
         document.getElementById("togglePassword");
 
     if (togglePassword) {
+
         togglePassword.addEventListener("click", () => {
 
             const password =
                 document.getElementById("password");
 
-            const icon = togglePassword.querySelector("i");
+            const icon =
+                togglePassword.querySelector("i");
 
-            const visible = password.type === "password";
+            const visible =
+                password.type === "password";
 
-            password.type = visible ? "text" : "password";
+            password.type =
+                visible ? "text" : "password";
 
-            icon.className = visible
-                ? "fa-solid fa-eye-slash"
-                : "fa-solid fa-eye";
+            if (icon) {
+                icon.className = visible
+                    ? "fa-solid fa-eye-slash"
+                    : "fa-solid fa-eye";
+            }
+
         });
+
     }
 
     // ========================================
-    // 2. ADMIN LOGIN
+    // 3. ADMIN LOGIN
     // ========================================
 
     if (loginForm) {
@@ -58,6 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 document.getElementById("loginButton");
 
             button.disabled = true;
+
             button.textContent = "Signing in...";
 
             message.textContent = "";
@@ -70,49 +101,70 @@ document.addEventListener("DOMContentLoaded", async () => {
                         password
                     });
 
-                if (error) {
+                if (error || !data.user) {
+
                     throw new Error(
                         "Unable to sign in. Check your credentials."
                     );
+
                 }
 
-                const { data: profile, error: profileError } =
-                    await db
-                        .from("profiles")
-                        .select("full_name, role")
-                        .eq("id", data.user.id)
-                        .single();
+                const {
+                    data: profile,
+                    error: profileError
+                } = await db
 
-                if (profileError ||
+                    .from("profiles")
+
+                    .select("full_name, role")
+
+                    .eq("id", data.user.id)
+
+                    .single();
+
+                if (
+                    profileError ||
                     !profile ||
-                    profile.role !== "admin") {
+                    profile.role !== "admin"
+                ) {
 
                     await db.auth.signOut();
 
                     throw new Error(
                         "Administrator access is required."
                     );
+
                 }
 
+                message.textContent =
+                    "Login successful.";
+
+                message.className = "success";
+
                 window.location.replace(
-                    "admin-dashboard.html"
+                    "./admin-dashboard.html"
                 );
 
             } catch (error) {
 
                 message.textContent = error.message;
+
                 message.className = "error";
 
             } finally {
 
                 button.disabled = false;
+
                 button.textContent = "Sign In";
+
             }
+
         });
+
     }
 
     // ========================================
-    // 3. PROTECTED PAGE VERIFICATION
+    // 4. PROTECTED PAGE VERIFICATION
     // ========================================
 
     if (protectedPage) {
@@ -123,84 +175,133 @@ document.addEventListener("DOMContentLoaded", async () => {
                 await db.auth.getUser();
 
             if (error || !data.user) {
-                window.location.replace("admin-login.html");
+
+                window.location.replace(
+                    "./admin-login.html"
+                );
+
                 return;
+
             }
 
-            const { data: profile, error: profileError } =
-                await db
-                    .from("profiles")
-                    .select("full_name, role")
-                    .eq("id", data.user.id)
-                    .single();
+            const {
+                data: profile,
+                error: profileError
+            } = await db
 
-            if (profileError ||
+                .from("profiles")
+
+                .select("full_name, role")
+
+                .eq("id", data.user.id)
+
+                .single();
+
+            if (
+                profileError ||
                 !profile ||
-                profile.role !== "admin") {
+                profile.role !== "admin"
+            ) {
 
                 await db.auth.signOut();
 
-                window.location.replace("admin-login.html");
+                window.location.replace(
+                    "./admin-login.html"
+                );
+
                 return;
+
             }
 
             document.querySelectorAll(".admin-name")
+
                 .forEach(element => {
-                    element.textContent = profile.full_name;
+
+                    element.textContent =
+                        profile.full_name;
+
                 });
 
             const adminApp =
                 document.getElementById("adminApp");
 
-            if (adminApp) {
-                adminApp.hidden = false;
-            }
-
             const authLoading =
                 document.getElementById("authLoading");
 
-            if (authLoading) {
-                authLoading.hidden = true;
+            if (adminApp) {
+
+                adminApp.hidden = false;
+
             }
 
-            await loadDashboardStats();
-            await loadWebsiteProfile();
+            if (authLoading) {
+
+                authLoading.hidden = true;
+
+            }
 
         } catch (error) {
 
-            console.error(error);
+            console.error(
+                "Administrator verification failed.",
+                error
+            );
 
-            window.location.replace("admin-login.html");
+            window.location.replace(
+                "./admin-login.html"
+            );
+
             return;
+
         }
+
     }
 
     // ========================================
-    // 4. LOGOUT
+    // 5. LOGOUT
     // ========================================
 
     document.querySelectorAll(".logout-btn")
+
         .forEach(button => {
 
             button.addEventListener("click", async () => {
 
                 if (!confirm("Do you want to log out?")) {
+
                     return;
+
                 }
 
-                const { error } = await db.auth.signOut();
+                try {
 
-                if (error) {
-                    alert("Logout failed. Please try again.");
-                    return;
+                    const { error } =
+                        await db.auth.signOut();
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+                    window.location.replace(
+                        "./admin-login.html"
+                    );
+
+                } catch {
+
+                    alert(
+                        "Logout failed. Please try again."
+                    );
+
                 }
 
-                window.location.replace("admin-login.html");
             });
+
         });
 
     // ========================================
-    // 5. MOBILE SIDEBAR
+    // 6. MOBILE SIDEBAR
     // ========================================
 
     const menuButton =
@@ -215,16 +316,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     function closeSidebar() {
 
         sidebar?.classList.remove("open");
+
         overlay?.classList.remove("open");
 
-        menuButton?.setAttribute("aria-expanded", "false");
+        menuButton?.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
     }
 
     if (menuButton && sidebar && overlay) {
 
         menuButton.addEventListener("click", () => {
 
-            const open = sidebar.classList.toggle("open");
+            const open =
+                sidebar.classList.toggle("open");
 
             overlay.classList.toggle("open", open);
 
@@ -232,61 +339,87 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "aria-expanded",
                 String(open)
             );
+
         });
 
-        overlay.addEventListener("click", closeSidebar);
+        overlay.addEventListener(
+            "click",
+            closeSidebar
+        );
 
         document.addEventListener("keydown", (e) => {
 
             if (e.key === "Escape") {
+
                 closeSidebar();
+
             }
+
         });
 
         window.addEventListener("resize", () => {
 
             if (window.innerWidth > 768) {
+
                 closeSidebar();
+
             }
+
         });
+
     }
 
     // ========================================
-    // 6. DASHBOARD STATISTICS
+    // 7. DASHBOARD STATISTICS
     // ========================================
 
     async function loadDashboardStats() {
 
-        const stats = document.querySelectorAll("[data-count]");
+        const stats =
+            document.querySelectorAll("[data-count]");
 
         await Promise.all(
+
             Array.from(stats).map(async element => {
 
                 try {
 
-                    const table = element.dataset.count;
+                    const table =
+                        element.dataset.count;
 
                     const { count, error } = await db
+
                         .from(table)
+
                         .select("*", {
+
                             count: "exact",
+
                             head: true
+
                         });
 
                     element.textContent = error
+
                         ? "Unavailable"
+
                         : count ?? 0;
 
                 } catch {
 
-                    element.textContent = "Unavailable";
+                    element.textContent =
+                        "Unavailable";
+
                 }
+
             })
+
         );
+
     }
 
     // ========================================
-    // 7. WEBSITE PROFILE MANAGEMENT
+    // 8. WEBSITE PROFILE MANAGEMENT
     // ========================================
 
     async function loadWebsiteProfile() {
@@ -302,164 +435,164 @@ document.addEventListener("DOMContentLoaded", async () => {
         const saveButton =
             document.getElementById("saveProfile");
 
+        if (!message || !saveButton) return;
+
         saveButton.disabled = true;
 
-        const { data, error } = await db
-            .from("website_profile")
-            .select("*")
-            .single();
+        try {
 
-        if (error || !data) {
+            const { data, error } = await db
 
-            message.textContent =
-                "Unable to load the website profile.";
+                .from("website_profile")
 
-            message.className = "error";
+                .select("*")
 
-            return;
-        }
+                .single();
 
-        const fields = [
-            "full_name",
-            "professional_title",
-            "institution",
-            "location",
-            "biography",
-            "profile_image",
-            "background_image",
-            "linkedin_url",
-            "instagram_url"
-        ];
+            if (error || !data) {
 
-        fields.forEach(field => {
+                throw new Error(
+                    "Unable to load the website profile."
+                );
 
-            const input = document.getElementById(field);
-
-            if (input) {
-                input.value = data[field] ?? "";
             }
-        });
 
-        saveButton.disabled = false;
+            const fields = [
 
-        form.addEventListener("submit", async (e) => {
+                "full_name",
 
-            e.preventDefault();
+                "professional_title",
 
-            saveButton.disabled = true;
-            saveButton.textContent = "Saving...";
+                "institution",
 
-            const updates = {};
+                "location",
+
+                "biography",
+
+                "profile_image",
+
+                "background_image",
+
+                "linkedin_url",
+
+                "instagram_url"
+
+            ];
 
             fields.forEach(field => {
 
-                updates[field] =
-                    document.getElementById(field)
-                        .value.trim();
-            });
+                const input =
+                    document.getElementById(field);
 
-            updates.updated_at = new Date().toISOString();
+                if (input) {
 
-            try {
+                    input.value =
+                        data[field] ?? "";
 
-                const { data: saved, error } = await db
-                    .from("website_profile")
-                    .update(updates)
-                    .eq("id", data.id)
-                    .select("id")
-                    .single();
-
-                if (error || !saved) {
-                    throw new Error("Profile update failed.");
                 }
 
-                message.textContent =
-                    "Profile updated successfully.";
+            });
 
-                message.className = "success";
+            saveButton.disabled = false;
 
-            } catch (error) {
+            form.addEventListener("submit", async (e) => {
 
-                message.textContent = error.message;
-                message.className = "error";
+                e.preventDefault();
 
-            } finally {
+                saveButton.disabled = true;
 
-                saveButton.disabled = false;
-                saveButton.textContent = "Save Changes";
-            }
-        });
+                saveButton.textContent = "Saving...";
+
+                message.textContent = "";
+
+                const updates = {};
+
+                fields.forEach(field => {
+
+                    const input =
+                        document.getElementById(field);
+
+                    if (input) {
+
+                        updates[field] =
+                            input.value.trim();
+
+                    }
+
+                });
+
+                updates.updated_at =
+                    new Date().toISOString();
+
+                try {
+
+                    const {
+                        data: saved,
+                        error
+                    } = await db
+
+                        .from("website_profile")
+
+                        .update(updates)
+
+                        .eq("id", data.id)
+
+                        .select("id")
+
+                        .single();
+
+                    if (error || !saved) {
+
+                        throw new Error(
+                            "Profile update failed."
+                        );
+
+                    }
+
+                    message.textContent =
+                        "Profile updated successfully.";
+
+                    message.className = "success";
+
+                } catch (error) {
+
+                    message.textContent =
+                        error.message;
+
+                    message.className = "error";
+
+                } finally {
+
+                    saveButton.disabled = false;
+
+                    saveButton.textContent =
+                        "Save Changes";
+
+                }
+
+            });
+
+        } catch (error) {
+
+            message.textContent =
+                error.message;
+
+            message.className = "error";
+
+        }
+
     }
+
+    // ========================================
+    // 9. INITIALIZE DASHBOARD
+    // ========================================
+
+    if (protectedPage) {
+
+        await loadDashboardStats();
+
+        await loadWebsiteProfile();
+
+    }
+
 });
-
-
-/* REUSABLE MANAGEMENT SYSTEM */
-
-#managerFields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-#managerFields .form-group {
-    min-width: 0;
-}
-
-#managerFields .form-group:has(textarea) {
-    grid-column: 1 / -1;
-}
-
-#managerFields input[type="checkbox"] {
-    width: 22px;
-    height: 22px;
-    accent-color: var(--primary);
-}
-
-#managerFields input[type="file"] {
-    margin-top: 12px;
-    font-size: 13px;
-}
-
-#managerFields input[readonly],
-#managerFields textarea[readonly] {
-    opacity: 0.8;
-}
-
-#managerMessage {
-    margin: 18px 0;
-    overflow-wrap: anywhere;
-    line-height: 1.7;
-}
-
-#managerTable td {
-    max-width: 350px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-#managerHead th {
-    text-transform: capitalize;
-}
-
-input[type="date"],
-input[type="time"],
-input[type="datetime-local"] {
-    color-scheme: dark;
-}
-
-@media (max-width: 768px) {
-
-    #managerFields {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    #managerFields .form-group:has(textarea) {
-        grid-column: auto;
-    }
-
-    #managerSave,
-    #managerClear {
-        width: 100%;
-    }
-}
