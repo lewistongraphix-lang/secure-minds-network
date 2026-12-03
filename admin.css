@@ -648,3 +648,77 @@ button {
         padding: 12px;
     }
 }
+
+/* ========================================
+   REUSABLE MANAGEMENT SYSTEM
+======================================== */
+
+#managerFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#managerFields .form-group {
+    min-width: 0;
+}
+
+#managerFields .form-group:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+#managerFields input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary);
+}
+
+#managerFields input[type="file"] {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+#managerFields input[readonly],
+#managerFields textarea[readonly] {
+    opacity: 0.8;
+}
+
+#managerMessage {
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#managerTable td {
+    max-width: 350px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#managerHead th {
+    text-transform: capitalize;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+    color-scheme: dark;
+}
+
+@media (max-width: 768px) {
+
+    #managerFields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #managerFields .form-group:has(textarea) {
+        grid-column: auto;
+    }
+
+    #managerSave,
+    #managerClear {
+        width: 100%;
+    }
+
+}
