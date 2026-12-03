@@ -9,13 +9,13 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='36' font-weight='bold' text-anchor='middle' fill='%233b82f6'%3EOYN.%3C/text%3E%3C/svg%3E">
-
     <meta name="robots" content="noindex, nofollow">
 
     <meta name="theme-color" content="#070d19">
 
     <title>Admin Login | Secure Minds Network</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='36' font-weight='bold' text-anchor='middle' fill='%233b82f6'%3EOYN.%3C/text%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="./admin.css">
 
@@ -36,7 +36,7 @@
 
         <p class="muted">Secure Minds Network</p>
 
-        <form id="loginForm" method="post">
+        <form id="loginForm" onsubmit="return false;">
 
             <div class="form-group">
 
@@ -76,7 +76,8 @@
 
             <button type="submit"
                     id="loginButton"
-                    class="primary-btn">
+                    class="primary-btn"
+                    disabled>
 
                 Sign In
 
@@ -112,9 +113,210 @@
 
     <script src="./supabase-config.js"></script>
 
-    <!-- Admin Functionality -->
+    <!-- Independent Admin Login -->
 
-    <script src="./admin.js"></script>
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const emailInput = document.getElementById("email");
+
+        const passwordInput = document.getElementById("password");
+
+        const loginButton = document.getElementById("loginButton");
+
+        const loginMessage = document.getElementById("loginMessage");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+
+        // Display messages
+
+        function showMessage(message, success = false) {
+
+            loginMessage.textContent = message;
+
+            loginMessage.style.color = success
+                ? "#22c55e"
+                : "#ef4444";
+
+            loginMessage.style.marginTop = "15px";
+
+        }
+
+
+        // Show or hide password
+
+        togglePassword.addEventListener("click", function () {
+
+            const hidden = passwordInput.type === "password";
+
+            passwordInput.type = hidden ? "text" : "password";
+
+            togglePassword.innerHTML = hidden
+                ? '<i class="fa-solid fa-eye-slash"></i>'
+                : '<i class="fa-solid fa-eye"></i>';
+
+        });
+
+
+        // Check Supabase connection
+
+        if (!window.db) {
+
+            showMessage(
+                "Supabase configuration is missing. Please contact the developer."
+            );
+
+            loginButton.disabled = true;
+
+        } else {
+
+            loginButton.disabled = false;
+
+        }
+
+
+        // Admin login
+
+        loginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            if (!window.db) {
+
+                showMessage("Database connection unavailable.");
+
+                return;
+
+            }
+
+            const email = emailInput.value.trim();
+
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+
+                showMessage("Enter your email and password.");
+
+                return;
+
+            }
+
+            loginButton.disabled = true;
+
+            loginButton.textContent = "Signing in...";
+
+            loginMessage.textContent = "";
+
+            let redirecting = false;
+
+            try {
+
+                // Authenticate user
+
+                const { data, error } =
+                    await window.db.auth.signInWithPassword({
+
+                        email: email,
+
+                        password: password
+
+                    });
+
+                if (error || !data.user) {
+
+                    showMessage(
+                        "Login failed. Check your email and password."
+                    );
+
+                    return;
+
+                }
+
+
+                // Check administrator permission
+
+                const {
+                    data: profile,
+                    error: profileError
+                } = await window.db
+
+                    .from("profiles")
+
+                    .select("full_name, role")
+
+                    .eq("id", data.user.id)
+
+                    .single();
+
+
+                if (profileError || !profile) {
+
+                    await window.db.auth.signOut();
+
+                    showMessage(
+                        "Unable to verify administrator permissions."
+                    );
+
+                    console.error(
+                        "Profile lookup failed:",
+                        profileError?.code
+                    );
+
+                    return;
+
+                }
+
+
+                if (profile.role !== "admin") {
+
+                    await window.db.auth.signOut();
+
+                    showMessage(
+                        "Access denied. Administrator account required."
+                    );
+
+                    return;
+
+                }
+
+
+                // Successful login
+
+                showMessage(
+                    "Login successful. Opening dashboard...",
+                    true
+                );
+
+                redirecting = true;
+
+                window.location.replace("./admin-dashboard.html");
+
+
+            } catch (error) {
+
+                console.error("Admin login failed.");
+
+                showMessage(
+                    "Something went wrong. Check your connection and try again."
+                );
+
+            } finally {
+
+                if (!redirecting) {
+
+                    loginButton.disabled = false;
+
+                    loginButton.textContent = "Sign In";
+
+                }
+
+            }
+
+        });
+
+    </script>
 
 </body>
 
